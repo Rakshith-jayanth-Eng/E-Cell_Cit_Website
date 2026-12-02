@@ -1,8 +1,29 @@
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap");
+@import "tailwindcss";
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background: #f5f1e8;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  ::selection {
+    color: white;
+    background: #265bd6;
+  }
+}
+
+@theme {
+  --font-display: "Manrope", sans-serif;
 }
