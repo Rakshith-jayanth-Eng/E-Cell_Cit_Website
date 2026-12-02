@@ -1,16 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
 
 @layer base {
   html {
+    scroll-behavior: smooth;
+    background: #040e26;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
   }
 
   body {
-    font-family: "DM Sans", sans-serif;
-    background: #f5f1e8;
+    min-width: 320px;
+    background: #040e26;
+    font-family: "Inter", sans-serif;
   }
 
   button,
@@ -19,11 +26,69 @@
   }
 
   ::selection {
-    color: white;
-    background: #265bd6;
+    color: #040e26;
+    background: #00e5ff;
   }
 }
 
-@theme {
-  --font-display: "Manrope", sans-serif;
+.glass-panel {
+  background: rgba(10, 36, 99, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.circuit-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 10% 20%, rgba(13, 59, 142, 0.3), transparent 32%);
+  background-size:
+    48px 48px,
+    48px 48px,
+    auto;
+}
+
+.text-gradient {
+  color: #00e5ff;
+  background: linear-gradient(90deg, #00e5ff 0%, #ffffff 58%, #ffb300 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.event-glow::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  content: "";
+  border-radius: inherit;
+  background: linear-gradient(130deg, #00e5ff, transparent 42%, #ffb300);
+  filter: blur(12px);
+  opacity: 0.38;
+}
+
+.join-glow::after {
+  position: absolute;
+  top: -12rem;
+  right: -8rem;
+  width: 30rem;
+  height: 30rem;
+  content: "";
+  border-radius: 999px;
+  background: rgba(13, 59, 142, 0.45);
+  filter: blur(90px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
