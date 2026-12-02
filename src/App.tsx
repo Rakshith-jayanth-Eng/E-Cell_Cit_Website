@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ecellLogo from "./assets/ecell-logo.png";
 import electroforgePoster from "./assets/electroforge-poster.jpg";
 
@@ -101,6 +101,35 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: stri
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [teamTab, setTeamTab] = useState<"faculty" | "students">("faculty");
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
+    const updatePointer = (event: PointerEvent) => {
+      document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("pointermove", updatePointer, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("pointermove", updatePointer);
+    };
+  }, []);
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -109,6 +138,9 @@ function App() {
 
   return (
     <main className="min-h-screen bg-[#040E26] text-white">
+      <div className="pointer-aura" aria-hidden="true" />
+      <div className="fixed left-0 top-0 z-[70] h-[2px] bg-[#00E5FF] shadow-[0_0_14px_#00E5FF]" style={{ width: `${scrollProgress}%` }} />
+      <div className="noise-overlay" aria-hidden="true" />
       <header className="sticky top-0 z-50 border-b border-[#00E5FF]/15 bg-[#040E26]/82 backdrop-blur-xl">
         <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
           <button onClick={() => scrollToSection("home")} className="flex shrink-0 items-center gap-2 text-left" aria-label="E-Cell CIT home">
@@ -170,13 +202,16 @@ function App() {
       <section id="home" className="circuit-bg relative overflow-hidden px-5 pb-24 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
         <div className="pointer-events-none absolute left-[-12rem] top-[-8rem] h-[34rem] w-[34rem] rounded-full bg-[#0D3B8E]/35 blur-[120px]" />
         <div className="pointer-events-none absolute bottom-[-10rem] right-[-5rem] h-[30rem] w-[30rem] rounded-full bg-[#0D3B8E]/30 blur-[110px]" />
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="hero-orbit pointer-events-none absolute right-[6%] top-[8%] hidden h-24 w-24 rounded-full border border-[#00E5FF]/20 lg:block">
+          <span className="absolute left-1/2 top-[-4px] h-2 w-2 rounded-full bg-[#FFB300] shadow-[0_0_12px_#FFB300]" />
+        </div>
+        <div data-reveal className="relative mx-auto grid max-w-[1440px] items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#00E5FF] backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300] shadow-[0_0_10px_#FFB300]" />
               Cambridge Institute of Technology • IIC
             </div>
-            <h1 className="font-display max-w-4xl text-[clamp(3.5rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.06em]">
+            <h1 className="hero-title font-display max-w-4xl text-[clamp(3.5rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.06em]">
               Where Campus Ideas{" "}
               <span className="text-gradient">Become Reality</span>
             </h1>
@@ -198,7 +233,7 @@ function App() {
           </div>
 
           <div className="lg:col-span-5">
-            <article className="event-glow glass-panel relative overflow-hidden rounded-2xl border border-[#00E5FF]/40 p-1">
+            <article className="event-glow glass-panel tech-card relative overflow-hidden rounded-2xl border border-[#00E5FF]/40 p-1">
               <div className="relative overflow-hidden rounded-[13px] bg-[#06142E]/90">
                 <div className="grid sm:grid-cols-[0.72fr_1.28fr] lg:grid-cols-1 xl:grid-cols-[0.72fr_1.28fr]">
                   <div className="relative min-h-48 overflow-hidden">
@@ -235,8 +270,23 @@ function App() {
         </div>
       </section>
 
+      <div className="relative z-10 overflow-hidden border-y border-[#00E5FF]/20 bg-[#00E5FF]/[0.035] py-4">
+        <div className="signal-marquee flex min-w-max items-center gap-8 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#CBD5E1]/70">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8">
+              {["CIT INNOVATION NETWORK", "HARDWARE PROTOTYPING", "VENTURE BUILDING", "FOUNDER MINDSET", "8-HOUR BUILD SPRINT", "IMPACT AT CAMPUS"].map((item, index) => (
+                <span key={`${copy}-${item}`} className="flex items-center gap-8">
+                  <span>{item}</span>
+                  <span className={index % 2 === 0 ? "text-[#00E5FF]" : "text-[#FFB300]"}>◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <section id="about" className="relative border-y border-[#00E5FF]/10 bg-[#06142E] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-12 lg:items-center">
+        <div data-reveal className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#00E5FF]">01 / About & Mission</p>
             <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Engineering ideas for the real world.</h2>
@@ -252,7 +302,7 @@ function App() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
             {pillars.map((pillar, index) => (
-              <article key={pillar.title} className="glass-panel group rounded-2xl border border-[#00E5FF]/15 p-6 transition hover:-translate-y-1 hover:border-[#00E5FF]/55">
+              <article key={pillar.title} className="glass-panel tech-card group rounded-2xl border border-[#00E5FF]/15 p-6 transition hover:-translate-y-1 hover:border-[#00E5FF]/55">
                 <div className="flex items-start justify-between">
                   <div className="grid h-12 w-12 place-items-center rounded-xl border border-[#00E5FF]/35 bg-[#00E5FF]/8 text-[#00E5FF]">
                     <Icon name={pillar.icon} className="h-6 w-6" />
@@ -268,11 +318,11 @@ function App() {
       </section>
 
       <section id="programs" className="circuit-bg px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1440px]">
+        <div data-reveal className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow="02 / What we do" title="Programs built for builders." copy="From the first spark of an idea to a tested prototype and venture path, E-Cell creates the room, guidance, and momentum to keep moving." />
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {programs.map((program, index) => (
-              <article key={program.title} className="glass-panel group flex min-h-72 flex-col rounded-2xl border border-white/10 p-6 transition hover:-translate-y-1.5 hover:border-[#00E5FF]/55">
+              <article key={program.title} className="glass-panel tech-card group flex min-h-72 flex-col rounded-2xl border border-white/10 p-6 transition hover:-translate-y-1.5 hover:border-[#00E5FF]/55">
                 <div className="flex items-center justify-between">
                   <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#0D3B8E]/45 text-[#00E5FF] ring-1 ring-[#00E5FF]/25">
                     <Icon name={program.icon} className="h-6 w-6" />
@@ -291,7 +341,8 @@ function App() {
 
       <section id="electroforge" className="relative overflow-hidden border-y border-[#00E5FF]/10 bg-[#06142E] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="pointer-events-none absolute right-[-10rem] top-20 h-96 w-96 rounded-full bg-[#0D3B8E]/30 blur-[100px]" />
-        <div className="relative mx-auto max-w-[1440px]">
+        <div className="electro-scan pointer-events-none absolute inset-0" />
+        <div data-reveal className="relative mx-auto max-w-[1440px]">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <div className="sticky top-28">
@@ -299,7 +350,10 @@ function App() {
                 <h2 className="font-display text-5xl font-bold tracking-[-0.05em] sm:text-6xl">ELECTRO<span className="text-[#FFB300]">FORGE</span></h2>
                 <p className="mt-3 font-display text-xl font-semibold uppercase tracking-[0.12em] text-[#00E5FF]">8-HR Hardware Hackathon</p>
                 <p className="mt-6 leading-7 text-[#CBD5E1]">Think • Ideate • Collaborate • Innovate • Impact</p>
-                <img src={electroforgePoster} alt="Full ElectroForge 2026 event poster" className="mt-8 w-full max-w-sm rounded-2xl border border-[#00E5FF]/30 shadow-[0_0_40px_rgba(0,229,255,0.12)]" />
+                <div className="poster-frame mt-8 w-full max-w-sm rounded-2xl">
+                  <img src={electroforgePoster} alt="Full ElectroForge 2026 event poster" className="w-full rounded-2xl border border-[#00E5FF]/30 shadow-[0_0_40px_rgba(0,229,255,0.12)]" />
+                  <span className="poster-scan" />
+                </div>
               </div>
             </div>
             <div className="lg:col-span-8">
@@ -315,7 +369,7 @@ function App() {
               <p className="mb-5 mt-9 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#00E5FF]">4 Available Domains</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {domains.map((domain, index) => (
-                  <article key={domain} className="group flex min-h-28 items-center gap-5 rounded-xl border border-[#00E5FF]/20 bg-[#0A2463]/30 p-5 backdrop-blur transition hover:border-[#00E5FF] hover:bg-[#00E5FF]/8 hover:shadow-[0_0_24px_rgba(0,229,255,0.1)]">
+                  <article key={domain} className="tech-card group flex min-h-28 items-center gap-5 rounded-xl border border-[#00E5FF]/20 bg-[#0A2463]/30 p-5 backdrop-blur transition hover:-translate-y-1 hover:border-[#00E5FF] hover:bg-[#00E5FF]/8 hover:shadow-[0_0_24px_rgba(0,229,255,0.1)]">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#00E5FF]/30 font-mono text-xs text-[#FFB300]">0{index + 1}</span>
                     <h4 className="font-display text-lg font-semibold leading-snug">{domain}</h4>
                   </article>
@@ -352,7 +406,7 @@ function App() {
       </section>
 
       <section id="team" className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto max-w-[1440px]">
+        <div data-reveal className="mx-auto max-w-[1440px]">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow="03 / Team & Leadership" title="Led on campus. Built together." copy="A cross-functional student team supported by faculty and IIC advisors." />
             <div className="mb-12 flex w-fit rounded-xl border border-[#00E5FF]/20 bg-[#06142E] p-1">
@@ -362,7 +416,7 @@ function App() {
           </div>
           <div className={`grid gap-4 ${teamTab === "faculty" ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
             {(teamTab === "faculty" ? faculty : students).map((member, index) => (
-              <article key={member.role} className="glass-panel group flex items-center gap-5 rounded-2xl border border-white/10 p-5 transition hover:border-[#00E5FF]/45">
+              <article key={member.role} className="glass-panel tech-card group flex items-center gap-5 rounded-2xl border border-white/10 p-5 transition hover:-translate-y-1 hover:border-[#00E5FF]/45">
                 <div className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#00E5FF]/25 bg-[#0D3B8E]/30">
                   <div className="h-6 w-6 rotate-45 border border-[#00E5FF]/60" />
                   <span className="absolute font-mono text-[8px] text-[#FFB300]">0{index + 1}</span>
@@ -381,7 +435,7 @@ function App() {
       </section>
 
       <section id="contact" className="px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28">
-        <div className="join-glow glass-panel relative mx-auto max-w-[1440px] overflow-hidden rounded-3xl border border-[#00E5FF]/30 px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
+        <div data-reveal className="join-glow glass-panel relative mx-auto max-w-[1440px] overflow-hidden rounded-3xl border border-[#00E5FF]/30 px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
           <div className="absolute inset-0 circuit-bg opacity-40" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
             <div className="max-w-4xl">
