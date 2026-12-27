@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import ecellLogo from "./assets/ecell-logo.png";
-import electroforgePoster from "./assets/electroforge-poster.jpg";
 
 const joinUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSeXpcnxdvm8UPNG2KKL-Gi2C2v7J0_Eq40-TUzf4ZztXbeXuw/viewform?usp=dialog";
@@ -18,11 +17,6 @@ type IconName =
   | "linkedin"
   | "instagram"
   | "mail"
-  | "phone"
-  | "calendar"
-  | "clock"
-  | "location"
-  | "users"
   | "chip";
 
 function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
@@ -39,11 +33,6 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
     linkedin: <><path d="M6 9v11M6 5v.01M10 20V9h5a4 4 0 0 1 4 4v7M10 14a5 5 0 0 1 5-5" /></>,
     instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
-    phone: <path d="M6.6 2.8 10 6.2 8 9c1.3 2.8 3.2 4.7 6 6l2.8-2 3.4 3.4-1.7 3c-.5.9-1.5 1.4-2.5 1.2C8.9 19.1 4.9 15.1 3.4 8c-.2-1 .3-2 1.2-2.5l2-1.1Z" />,
-    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
-    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-    location: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-    users: <><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0M16 5a4 4 0 0 1 0 7M17 15a6 6 0 0 1 5 6" /></>,
     chip: <><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5M10 10h4v4h-4z" /></>,
   };
   return (
@@ -65,13 +54,6 @@ const programs = [
   { title: "Hands-On Workshops", icon: "workshop" as IconName, copy: "Practical technical and venture-building bootcamps in embedded systems, prototyping, and pitching." },
   { title: "Campus Hackathons", icon: "hackathon" as IconName, copy: "Fast-paced build sprints turning ideas into functional prototypes." },
   { title: "Startup Incubation", icon: "incubate" as IconName, copy: "Early-stage validation, team formation, and support through IIC and campus resources." },
-];
-
-const domains = [
-  "Disaster Management",
-  "Robotics & Automation Systems",
-  "Sustainable Energy & Environmental Solutions",
-  "Healthcare & Assistive Technology",
 ];
 
 const faculty = [
@@ -159,7 +141,6 @@ function App() {
             {[
               ["About", "about"],
               ["Programs", "programs"],
-              ["ElectroForge", "electroforge"],
               ["Team", "team"],
               ["Contact", "contact"],
             ].map(([label, id]) => (
@@ -186,7 +167,6 @@ function App() {
             {[
               ["About", "about"],
               ["Programs", "programs"],
-              ["ElectroForge", "electroforge"],
               ["Team", "team"],
               ["Contact", "contact"],
             ].map(([label, id]) => (
@@ -205,68 +185,33 @@ function App() {
         <div className="hero-orbit pointer-events-none absolute right-[6%] top-[8%] hidden h-24 w-24 rounded-full border border-[#00E5FF]/20 lg:block">
           <span className="absolute left-1/2 top-[-4px] h-2 w-2 rounded-full bg-[#FFB300] shadow-[0_0_12px_#FFB300]" />
         </div>
-        <div data-reveal className="relative mx-auto grid max-w-[1440px] items-center gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
+        <div data-reveal className="relative mx-auto max-w-5xl text-center">
+          <div>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#00E5FF] backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300] shadow-[0_0_10px_#FFB300]" />
               Cambridge Institute of Technology • IIC
             </div>
-            <h1 className="hero-title font-display max-w-4xl text-[clamp(3.5rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.06em]">
+            <h1 className="hero-title font-display mx-auto max-w-4xl text-[clamp(3.5rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.06em]">
               Where Campus Ideas{" "}
               <span className="text-gradient">Become Reality</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-[#CBD5E1] sm:text-lg">
+            <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#CBD5E1] sm:text-lg">
               E-Cell CIT Bengaluru is a student-led innovation and entrepreneurship hub empowering engineers to ideate, build working prototypes, and launch real ventures.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={joinUrl} target="_blank" rel="noreferrer" className="group flex items-center justify-center gap-3 rounded-xl bg-[#FFB300] px-6 py-4 font-bold text-[#040E26] shadow-[0_0_35px_rgba(255,179,0,0.18)] transition hover:-translate-y-1 hover:bg-[#ffc233]">
                 Join E-Cell CIT <Icon name="arrow" className="h-5 w-5 transition group-hover:translate-x-1" />
               </a>
-              <button onClick={() => scrollToSection("electroforge")} className="rounded-xl border border-[#00E5FF]/45 bg-[#00E5FF]/5 px-6 py-4 font-bold text-[#00E5FF] backdrop-blur transition hover:border-[#00E5FF] hover:bg-[#00E5FF]/10">
-                Explore ElectroForge ↓
+              <button onClick={() => scrollToSection("programs")} className="rounded-xl border border-[#00E5FF]/45 bg-[#00E5FF]/5 px-6 py-4 font-bold text-[#00E5FF] backdrop-blur transition hover:border-[#00E5FF] hover:bg-[#00E5FF]/10">
+                Explore Programs ↓
               </button>
             </div>
-            <div className="mt-12 flex items-center gap-4 text-xs uppercase tracking-[0.18em] text-[#CBD5E1]/55">
+            <div className="mt-12 flex items-center justify-center gap-4 text-xs uppercase tracking-[0.18em] text-[#CBD5E1]/55">
               <span className="h-px w-12 bg-[#00E5FF]/40" />
               Ideate • Build • Launch
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <article className="event-glow glass-panel tech-card relative overflow-hidden rounded-2xl border border-[#00E5FF]/40 p-1">
-              <div className="relative overflow-hidden rounded-[13px] bg-[#06142E]/90">
-                <div className="grid sm:grid-cols-[0.72fr_1.28fr] lg:grid-cols-1 xl:grid-cols-[0.72fr_1.28fr]">
-                  <div className="relative min-h-48 overflow-hidden">
-                    <img src={electroforgePoster} alt="ElectroForge Hardware Hackathon poster" className="absolute inset-0 h-full w-full object-cover object-top" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#06142E] via-transparent to-transparent" />
-                  </div>
-                  <div className="p-5 sm:p-6">
-                    <span className="inline-flex rounded-md bg-[#FFB300] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.17em] text-[#040E26]">Upcoming flagship</span>
-                    <h2 className="font-display mt-4 text-2xl font-bold leading-tight tracking-[-0.03em]">
-                      ELECTRO<span className="text-[#FFB300]">FORGE</span>
-                    </h2>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[#00E5FF]">Hardware Hackathon · 8-HR</p>
-                    <div className="mt-5 space-y-2.5 text-sm text-[#CBD5E1]">
-                      <div className="flex items-center gap-3"><Icon name="calendar" className="h-4 w-4 text-[#FFB300]" /> Saturday, 12 December 2026</div>
-                      <div className="flex items-center gap-3"><Icon name="clock" className="h-4 w-4 text-[#FFB300]" /> Starts at 9:00 AM</div>
-                      <div className="flex items-center gap-3"><Icon name="location" className="h-4 w-4 text-[#FFB300]" /> CIT Bengaluru</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="border-t border-[#00E5FF]/15 p-5 sm:p-6">
-                  <div className="flex flex-wrap gap-2">
-                    {["Prize Pool: ₹10,000", "Reg. Fee: ₹500", "Team: 2–4"].map((item) => (
-                      <span key={item} className="rounded-md border border-[#00E5FF]/25 bg-[#00E5FF]/5 px-3 py-2 text-[11px] font-semibold text-[#CBD5E1]">{item}</span>
-                    ))}
-                  </div>
-                  <p className="mt-4 text-xs leading-5 text-[#CBD5E1]/70">Exclusively for 1st & 2nd Year Engineering students • Hardware-only prototypes</p>
-                  <button onClick={() => scrollToSection("electroforge")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-[#FFB300]/60 py-3 text-sm font-bold text-[#FFB300] transition hover:bg-[#FFB300] hover:text-[#040E26]">
-                    View Hackathon Details <Icon name="arrow" className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -274,7 +219,7 @@ function App() {
         <div className="signal-marquee flex min-w-max items-center gap-8 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#CBD5E1]/70">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center gap-8">
-              {["CIT INNOVATION NETWORK", "HARDWARE PROTOTYPING", "VENTURE BUILDING", "FOUNDER MINDSET", "8-HOUR BUILD SPRINT", "IMPACT AT CAMPUS"].map((item, index) => (
+              {["CIT INNOVATION NETWORK", "HARDWARE PROTOTYPING", "VENTURE BUILDING", "FOUNDER MINDSET", "IMPACT AT CAMPUS"].map((item, index) => (
                 <span key={`${copy}-${item}`} className="flex items-center gap-8">
                   <span>{item}</span>
                   <span className={index % 2 === 0 ? "text-[#00E5FF]" : "text-[#FFB300]"}>◆</span>
@@ -335,72 +280,6 @@ function App() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="electroforge" className="relative overflow-hidden border-y border-[#00E5FF]/10 bg-[#06142E] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="pointer-events-none absolute right-[-10rem] top-20 h-96 w-96 rounded-full bg-[#0D3B8E]/30 blur-[100px]" />
-        <div className="electro-scan pointer-events-none absolute inset-0" />
-        <div data-reveal className="relative mx-auto max-w-[1440px]">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <div className="sticky top-28">
-                <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFB300]">Flagship Hackathon</p>
-                <h2 className="font-display text-5xl font-bold tracking-[-0.05em] sm:text-6xl">ELECTRO<span className="text-[#FFB300]">FORGE</span></h2>
-                <p className="mt-3 font-display text-xl font-semibold uppercase tracking-[0.12em] text-[#00E5FF]">8-HR Hardware Hackathon</p>
-                <p className="mt-6 leading-7 text-[#CBD5E1]">Think • Ideate • Collaborate • Innovate • Impact</p>
-                <div className="poster-frame mt-8 w-full max-w-sm rounded-2xl">
-                  <img src={electroforgePoster} alt="Full ElectroForge 2026 event poster" className="w-full rounded-2xl border border-[#00E5FF]/30 shadow-[0_0_40px_rgba(0,229,255,0.12)]" />
-                  <span className="poster-scan" />
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-8">
-              <div className="flex flex-col justify-between gap-6 border-b border-[#00E5FF]/15 pb-8 sm:flex-row sm:items-end">
-                <div>
-                  <span className="text-sm font-semibold text-[#CBD5E1]/65">Saturday, 12 December 2026</span>
-                  <h3 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Four domains. Eight hours. One working prototype.</h3>
-                </div>
-                <a href={joinUrl} target="_blank" rel="noreferrer" className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFB300] px-5 py-3.5 font-bold text-[#040E26] transition hover:-translate-y-0.5">
-                  Register team <Icon name="arrow" className="h-4 w-4" />
-                </a>
-              </div>
-              <p className="mb-5 mt-9 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#00E5FF]">4 Available Domains</p>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {domains.map((domain, index) => (
-                  <article key={domain} className="tech-card group flex min-h-28 items-center gap-5 rounded-xl border border-[#00E5FF]/20 bg-[#0A2463]/30 p-5 backdrop-blur transition hover:-translate-y-1 hover:border-[#00E5FF] hover:bg-[#00E5FF]/8 hover:shadow-[0_0_24px_rgba(0,229,255,0.1)]">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#00E5FF]/30 font-mono text-xs text-[#FFB300]">0{index + 1}</span>
-                    <h4 className="font-display text-lg font-semibold leading-snug">{domain}</h4>
-                  </article>
-                ))}
-              </div>
-              <div className="mt-6 rounded-2xl border border-[#FFB300]/25 bg-[#FFB300]/5 p-6">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFB300]">Rules & Logistics</p>
-                <p className="mt-3 leading-7 text-[#CBD5E1]">Bring your own kits, components & laptops • Valid college ID required • Original work built during the 8 hours</p>
-              </div>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                <div className="glass-panel rounded-xl border border-white/10 p-5">
-                  <span className="text-xs text-[#CBD5E1]/55">Prize Pool</span>
-                  <strong className="font-display mt-1 block text-2xl text-[#FFB300]">₹10,000</strong>
-                </div>
-                <div className="glass-panel rounded-xl border border-white/10 p-5">
-                  <span className="text-xs text-[#CBD5E1]/55">Registration</span>
-                  <strong className="font-display mt-1 block text-2xl text-[#FFB300]">₹500 / team</strong>
-                </div>
-                <div className="glass-panel rounded-xl border border-white/10 p-5">
-                  <span className="text-xs text-[#CBD5E1]/55">Team Size</span>
-                  <strong className="font-display mt-1 block text-2xl text-[#FFB300]">2–4 members</strong>
-                </div>
-              </div>
-              <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[#00E5FF]/15 bg-[#040E26]/50 p-5 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm font-semibold">Event Contacts</span>
-                <div className="flex flex-col gap-2 text-sm text-[#CBD5E1] sm:flex-row sm:gap-6">
-                  <a href="tel:+917619550431" className="flex items-center gap-2 hover:text-[#00E5FF]"><Icon name="phone" className="h-4 w-4 text-[#00E5FF]" /> Nagaraj (+91 761 955 0431)</a>
-                  <a href="tel:+916363172644" className="flex items-center gap-2 hover:text-[#00E5FF]"><Icon name="phone" className="h-4 w-4 text-[#00E5FF]" /> Rishika (+91 63631 72644)</a>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -472,18 +351,14 @@ function App() {
             <div>
               <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#00E5FF]">Quick links</h3>
               <div className="mt-4 grid gap-2 text-sm text-[#CBD5E1]/70">
-                {["About", "Programs", "ElectroForge", "Team", "Contact"].map((item) => (
+                {["About", "Programs", "Team", "Contact"].map((item) => (
                   <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="w-fit hover:text-white">{item}</button>
                 ))}
               </div>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#00E5FF]">Event contacts</h3>
-              <div className="mt-4 space-y-3 text-sm text-[#CBD5E1]/70">
-                <a href="tel:+917619550431" className="block hover:text-white">Nagaraj · +91 761 955 0431</a>
-                <a href="tel:+916363172644" className="block hover:text-white">Rishika · +91 63631 72644</a>
-                <p className="pt-2 text-xs">In association with Institution&apos;s Innovation Council — Ministry of Education Initiative</p>
-              </div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#00E5FF]">In association with</h3>
+              <p className="mt-4 text-sm text-[#CBD5E1]/70">Institution&apos;s Innovation Council — Ministry of Education Initiative</p>
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#00E5FF]">Connect</h3>
