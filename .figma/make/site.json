@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A hub for college club members to explore events, stay informed, connect with peers, and discover ways to get involved.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
